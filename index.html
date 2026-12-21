@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Music Room</title>
+<meta name="description" content="A LiDAR-scanned music room rebuilt in 3D: design variants, a furniture catalogue, a planner and two walk-through games.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a short masthead, then the four rooms as a two-column grid of cards; one column on phones */
+:root{
+  --bg:#f4f1ea; --panel:#fbf9f4; --fg:#1f1d1a; --muted:#6d685f; --line:#e4ded2; --accent:#9a4b2b; --accent-ink:#fff8f1; --stage:#2a2622;
+  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#161412;--panel:#1d1a17;--fg:#ece6dc;--muted:#a49c90;--line:#2f2a25;--accent:#e0895e;--accent-ink:#1d0f07;--stage:#0f0d0b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1080px;margin:0 auto;padding-block:48px 64px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,7vw,68px);line-height:.98;letter-spacing:-.015em;margin:10px 0 14px;text-wrap:balance}
+.lede{max-width:60ch;color:var(--muted);margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.facts b{color:var(--fg);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.art{aspect-ratio:16/9;background:var(--stage);position:relative;overflow:hidden}
+.art canvas{width:100%;height:100%;display:block}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.title h2{font-family:var(--f-display);font-weight:500;font-size:23px;margin:0}
+.tag{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:2px 8px}
+.body p{margin:0;color:var(--muted);font-size:14px}
+.body ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.body li{font-size:12px;font-family:var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.go{margin-top:10px;font-weight:600;font-size:13.5px;color:var(--accent)}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:inherit}
+@media (max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding-block:32px 48px}}
+@media (prefers-reduced-motion: reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">LiDAR scan · iPhone 17 Pro · 16 Nov 2026</div>
+  <h1>Music Room</h1>
+  <p class="lede">My music and projector room, scanned with LiDAR and rebuilt in the browser. Try design ideas, place furniture from a catalogue, and walk or fly through the space before buying anything.</p>
+  <div class="facts"><span>Main room <b>6.47 × 3.36 m</b></span><span>Alcove <b>3.30 × 1.11 m</b></span><span>Ceiling <b>3.0 m</b></span><span>Floor <b>≈ 25.4 m²</b></span></div>
+
+  <div class="grid">
+    <a class="card" href="studio/">
+      <div class="art"><canvas data-art="studio" aria-hidden="true"></canvas></div>
+      <div class="body">
+        <div class="title"><h2>Studio</h2><span class="tag">Start here</span></div>
+        <p>17 complete design concepts and a catalogue of 139 pieces. Add, drag, rotate and delete furniture, switch lighting moods and wall finishes, then fly a drone through the result.</p>
+        <ul><li>Vinyl Lounge</li><li>The Hangout</li><li>Stage Night</li><li>Maharaja Baithak</li><li>Turntable, grand piano, pool table…</li></ul>
+        <span class="go">Open the Studio →</span>
+      </div>
+    </a>
+    <a class="card" href="walk/">
+      <div class="art"><canvas data-art="walk" aria-hidden="true"></canvas></div>
+      <div class="body">
+        <div class="title"><h2>Walk</h2><span class="tag">Real scan</span></div>
+        <p>The photo-textured scan as a third-person game. Sit in the recliner, play the piano and guitar, start a film, and open the wooden door into Wonderland.</p>
+        <ul><li>WASD + mouse</li><li>Touch controls</li><li>~10 MB download</li></ul>
+        <span class="go">Enter the room →</span>
+      </div>
+    </a>
+    <a class="card" href="model/">
+      <div class="art"><canvas data-art="model" aria-hidden="true"></canvas></div>
+      <div class="body">
+        <div class="title"><h2>Model</h2><span class="tag">Clean 3D</span></div>
+        <p>The same room, fully modelled with clean furniture and fixtures. Same game as Walk: jump onto furniture, play instruments and find the star in Wonderland.</p>
+        <ul><li>Loads instantly</li><li>Third or first person</li></ul>
+        <span class="go">Play the model →</span>
+      </div>
+    </a>
+    <a class="card" href="planner/">
+      <div class="art"><canvas data-art="planner" aria-hidden="true"></canvas></div>
+      <div class="body">
+        <div class="title"><h2>Planner</h2><span class="tag">First draft</span></div>
+        <p>The first layout tool: four arrangements of my existing furniture, a real-scan overlay and door-swing arcs, with drag-to-move pieces.</p>
+        <ul><li>Scan overlay</li><li>Top-down view</li></ul>
+        <span class="go">Open the planner →</span>
+      </div>
+    </a>
+  </div>
+
+  <footer><span>Built with three.js. No build step: every page is plain HTML and JavaScript.</span><a href="https://github.com/tusharnegi/music-room">Source on GitHub</a></footer>
+</div>
+<script>
+/* Small 2D floor plans of the real room as card art, drawn from the scan's measurements. */
+(function(){
+  const X0=-2.40,X1=4.07,ZE=-1.73,ZL=-0.62,ZR=2.74,XS=0.90;
+  const PIECES={
+    studio:[['#1f5a4a',-0.3,0.4,0.9,1.8],['#6b1a2a',1.8,0.1,0.8,0.8],['#d8b25e',0.9,0.6,0.8,0.8,1],['#2f3a2c',-2.3,-1.7,0.9,0.34],['#2f3a2c',-0.5,-1.7,0.6,0.34],['#8a5a3b',-1.4,-1.7,1.0,0.65],['#ff9d4d',2.95,1.1,1.0,1.4]],
+    walk:[['#a3231f',0.95,-0.6,1.75,0.92],['#1f2b45',-0.1,0.8,0.95,0.95],['#5f636a',-1.3,-1.7,1.35,0.8],['#151518',2.7,-0.6,1.35,0.34],['#7a4a2e',1.5,2.1,1.45,0.65]],
+    model:[['#a3231f',0.95,-0.6,1.75,0.92],['#1f2b45',-0.1,0.8,0.95,0.95],['#5f636a',-1.3,-1.7,1.35,0.8],['#151518',2.7,-0.6,1.35,0.34],['#7a4a2e',1.5,2.1,1.45,0.65]],
+    planner:[['#4b5260',-1.0,0.6,0.88,1.7],['#1f2a44',1.8,0.6,0.95,0.95],['#6b5d52',0.5,0.0,2.6,2.2]]
+  };
+  function draw(c){
+    const k=c.dataset.art,r=c.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);c.width=r.width*dpr;c.height=r.height*dpr;
+    const x=c.getContext('2d');x.scale(dpr,dpr);const W=r.width,Hh=r.height;
+    const s=Math.min((W-40)/(X1-X0),(Hh-36)/(ZR-ZE)),ox=(W-(X1-X0)*s)/2,oz=(Hh-(ZR-ZE)*s)/2,P=(px,pz)=>[ox+(px-X0)*s,oz+(pz-ZE)*s];
+    const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+    x.fillStyle=dark?'#0f0d0b':'#2a2622';x.fillRect(0,0,W,Hh);
+    x.beginPath();[[X0,ZE],[XS,ZE],[XS,ZL],[X1,ZL],[X1,ZR],[X0,ZR]].forEach(([a,b],i)=>{const[p,q]=P(a,b);i?x.lineTo(p,q):x.moveTo(p,q);});x.closePath();
+    x.fillStyle='#e4dfd6';x.fill();x.lineWidth=3;x.strokeStyle='#f6f1e7';x.stroke();
+    x.strokeStyle='#7a5638';x.lineWidth=1.5;{const[a,b]=P(-2.22,-0.38),[c2,d]=P(3.88,2.46);x.strokeRect(a,b,c2-a,d-b);}
+    {const[a,b]=P(X1-0.04,-0.1),[c2,d]=P(X1,2.3);x.fillStyle='#ffffff';x.fillRect(a-2,b,4,d-b);}
+    x.setLineDash([3,3]);x.strokeStyle='#b5562e';[[-1.5,1],[0.5,-1]].forEach(([hx,dir])=>{const[a,b]=P(hx,ZR);x.beginPath();x.arc(a,b,s,dir>0?-Math.PI/2:Math.PI,dir>0?0:-Math.PI/2);x.stroke();});x.setLineDash([]);
+    (PIECES[k]||[]).forEach(([col,px,pz,w,d,round])=>{const[a,b]=P(px,pz);x.fillStyle=col;if(round){x.beginPath();x.arc(a+w*s/2,b+d*s/2,w*s/2,0,7);x.fill();}else{x.beginPath();x.roundRect?x.roundRect(a,b,w*s,d*s,3):x.rect(a,b,w*s,d*s);x.fill();}});
+  }
+  const cs=[...document.querySelectorAll('canvas[data-art]')];const all=()=>cs.forEach(draw);
+  all();addEventListener('resize',all);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);
+})();
+</script>
+</body>
+</html>
