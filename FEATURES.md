@@ -23,15 +23,15 @@ From the check on 21 Dec 2026: live site in an emulated phone (375 × 812 portra
 
 | ID | App | Problem | Proposed fix | Size | Status |
 |---|---|---|---|---|---|
-| M1 | Studio | The catalogue is about 2,500 px down the page. Tapping a piece adds it to a 3D view that has scrolled out of sight, so nothing seems to happen | Keep the 3D view pinned at the top and put Designs / Mood / Walls / Catalogue in tabs below it | M | 🔨 Building |
-| M2 | Studio | With a piece selected, "Done" sits off the right edge (starts at 393 px on a 375 px screen) | Icon buttons, or two rows, so every action fits | S | 🔨 Building |
-| M3 | Studio | A tap on the sofa selected the string lights hanging in front of it | Prefer floor pieces over ceiling pieces when both are under the finger | S | 🔨 Building |
-| M4 | Walk, Model | In portrait, the Jump button covers the "3rd person" button | Move the status row to the top on phones | S | 🔨 Building |
-| M5 | Studio | In landscape the 3D view is only about 220 px high, with the panel below it | Side-by-side layout for short, wide screens | S | 🔨 Building |
-| M6 | Studio, Planner | View buttons wrap onto 2 to 3 rows and cover the room | One row that scrolls sideways | S | 🔨 Building |
-| M7 | Studio | Mood and category buttons are 33 px high and paint swatches 28 px, which is small for a thumb | At least 44 px on touch screens | S | 🔨 Building |
+| M1 | Studio | The catalogue is about 2,500 px down the page. Tapping a piece adds it to a 3D view that has scrolled out of sight, so nothing seems to happen | Keep the 3D view pinned at the top and put Designs / Mood / Walls / Catalogue in tabs below it | M | 🚀 Live |
+| M2 | Studio | With a piece selected, "Done" sits off the right edge (starts at 393 px on a 375 px screen) | Icon buttons, or two rows, so every action fits | S | 🚀 Live |
+| M3 | Studio | A tap on the sofa selected the string lights hanging in front of it | Prefer floor pieces over ceiling pieces when both are under the finger | S | 🚀 Live |
+| M4 | Walk, Model | In portrait, the Jump button covers the "3rd person" button | Move the status row to the top on phones | S | 🚀 Live |
+| M5 | Studio | In landscape the 3D view is only about 220 px high, with the panel below it | Side-by-side layout for short, wide screens | S | 🚀 Live |
+| M6 | Studio, Planner | View buttons wrap onto 2 to 3 rows and cover the room | One row that scrolls sideways | S | 🚀 Live |
+| M7 | Studio | Mood and category buttons are 33 px high and paint swatches 28 px, which is small for a thumb | At least 44 px on touch screens | S | 🚀 Live |
 
-M1 to M7 are built and pass locally at phone size and on desktop. They become 🚀 Live once pushed and checked on the live site.
+M1 to M7 went live on 21 Dec 2026 (commit `097a719`). Still to do: try them on a real phone, especially the Studio search with the keyboard open.
 
 ## 2. Feature ideas
 
