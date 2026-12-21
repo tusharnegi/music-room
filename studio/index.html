@@ -39,7 +39,8 @@ h1{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1.05;
 .var{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);display:flex;flex-direction:column;gap:5px;min-width:0}
 .var:hover{border-color:var(--muted)}
 .var[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.var .nm{font-weight:600;font-size:13.5px}
+.var .nm{font-weight:600;font-size:13.5px;overflow-wrap:anywhere}
+#mine{margin-bottom:8px}#mineMsg{margin:0 0 8px}
 .var .tg{font-size:11.5px;color:var(--muted);line-height:1.35}
 .var .rec{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;color:var(--accent)}
 .sw{display:flex;gap:3px}.sw i{width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.15);display:block}
@@ -64,8 +65,8 @@ h1{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1.05;
 .item b{font-weight:500;font-size:12.5px}
 .item span{font-family:var(--f-mono);font-size:10.5px;color:var(--muted)}
 .newtag{font-style:normal;font-family:var(--f-mono);font-size:9px;letter-spacing:.06em;color:var(--accent);border:1px solid currentColor;border-radius:4px;padding:0 3px;margin-left:4px;vertical-align:1px}
-#catSearch{width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);margin-bottom:8px}
-#catSearch:focus{outline:2px solid var(--accent);outline-offset:1px}
+#catSearch,#mineName{width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);margin-bottom:8px}
+#catSearch:focus,#mineName:focus{outline:2px solid var(--accent);outline-offset:1px}
 .list{font-size:12.5px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;color:var(--muted)}
 .list b{color:var(--fg);font-weight:500;font-family:var(--f-mono);font-size:11.5px;text-align:right}
 main{position:relative;min-width:0;min-height:0;background:var(--scene)}
@@ -90,7 +91,7 @@ canvas{display:block}
 @media (pointer:coarse){
   .btn,.cam{box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
   .paint{width:42px;height:42px}
-  #catSearch{min-height:44px;font-size:16px}
+  #catSearch,#mineName{min-height:44px;font-size:16px}
   .joy{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:860px){
@@ -137,6 +138,11 @@ canvas{display:block}
       <p class="sub">Design variants for your music room, built to the scan's measurements. Pick one, then add, move and remove pieces.</p>
       <div class="dims" style="margin-top:8px"><span>Main <b>6.47 × 3.36 m</b></span><span>Alcove <b>3.30 × 1.11 m</b></span><span>Ceiling <b>3.0 m</b></span></div>
     </div>
+    <section data-tab="designs"><div class="label">My designs</div><div class="vars" id="mine"></div>
+      <form id="mineForm" hidden><input id="mineName" maxlength="40" autocomplete="off" aria-label="Design name"><div class="seg"><button class="btn" type="submit" aria-pressed="true">Save</button><button class="btn" type="button" id="mineCancel">Cancel</button></div></form>
+      <p class="sub" id="mineMsg" role="status" hidden></p>
+      <div class="seg" id="mineActs"><button class="btn" id="mineSave">Save as my own design</button><button class="btn" id="mineRename">Rename</button><button class="btn del" id="mineDel">Delete</button></div>
+      <div class="seg" id="mineSure" hidden><button class="btn del" id="mineYes">Yes, delete</button><button class="btn" id="mineNo">Keep it</button></div></section>
     <section data-tab="designs"><div class="label">Design variants</div><div class="vars" id="vars"></div></section>
     <section data-tab="designs" class="detail" id="detail"></section>
     <section data-tab="look"><div class="label">Mood lighting</div><div class="seg" id="moods"></div></section>
@@ -926,7 +932,7 @@ function build(){deselect();scene.remove(furn);furn=new THREE.Group();scene.add(
 
 /* ---------- walls & curtains ---------- */
 const WALLTEX={brick:TEX.brick,damask:TEX.damask,panel:TEX.panel};
-function applyWalls(){const paint=state.paint,acc=state.accent,accWall={hangout:'E',library:'E',cafe:'L',stage:'L',royal:'L',today:'L'}[cur.id]||'L';
+function applyWalls(){const paint=state.paint,acc=state.accent,accWall={hangout:'E',library:'E',cafe:'L',stage:'L',royal:'L',today:'L'}[cur.base||cur.id]||'L';
   Object.entries(WALLS).forEach(([id,w])=>{if(!w.mats)return;w.mats.forEach((m,i)=>{const isAcc=id===accWall&&acc!=='none';m.map=null;m.color=lin(paint);
     if(isAcc){if(WALLTEX[acc]){const t=WALLTEX[acc].clone();t.needsUpdate=true;const mw=w.meshes[i].w,mh=w.meshes[i].h;t.repeat.set(mw/(acc==='panel'?0.6:1.4),mh/(acc==='panel'?3:1.1));m.map=t;m.color=new THREE.Color(1,1,1);}
       else m.color=lin(acc==='green'?0x2f4a3a:0x4a2340);}m.needsUpdate=true;});});
@@ -987,13 +993,35 @@ host.addEventListener('pointerup',e=>{if(drag){if(drag.moved){tagWall(drag.g);sa
 addEventListener('keydown',e=>{if(!sel||e.target.closest('input,textarea'))return;const k=e.key;if(k==='r'||k==='R'){rot(e.shiftKey?90:-90);e.preventDefault();}else if(k==='Delete'||k==='Backspace'){$('delBtn').onclick();selAt=0;e.preventDefault();}else if(k==='Escape')deselect();
   else if(k.startsWith('Arrow')){const v={ArrowLeft:[-0.05,0],ArrowRight:[0.05,0],ArrowUp:[0,-0.05],ArrowDown:[0,0.05]}[k];sel.position.x+=v[0];sel.position.z+=v[1];updWarn();save();e.preventDefault();}});
 
+/* ---------- my designs ----------
+   mrs-mine lists them as {id,name,base}; each layout is stored under mrs-<id>, like the built-in designs */
+const esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const mineList=()=>{const l=store.get('mrs-mine');return Array.isArray(l)?l.filter(m=>m&&m.id&&m.name):[];};
+function mine(){return mineList().map(m=>{const b=V.find(v=>v.id===m.base)||V[1];return {...b,id:m.id,name:m.name,own:true,base:b.id,rec:0,isNew:0,note:'',hi:[],tag:'Based on '+b.name,blurb:`Your own design, based on ${b.name}. Changes are saved in this browser as you make them.`};});}
+function mineView(mode,msg){$('mineForm').hidden=mode!=='name';$('mineSure').hidden=mode!=='sure';$('mineActs').hidden=!!mode;$('mineRename').hidden=$('mineDel').hidden=!cur.own;$('mineSave').textContent=cur.own?'Save as a new copy':'Save as my own design';$('mineMsg').hidden=!msg;$('mineMsg').textContent=msg||'';}
+function renderMine(){$('mine').innerHTML='';mine().forEach(v=>{const b=document.createElement('button');b.className='var';b.dataset.v=v.id;b.setAttribute('aria-pressed',v.id===cur.id);b.innerHTML=`<span class="nm">${esc(v.name)}</span><span class="tg">${v.tag}</span>`;b.onclick=()=>setVariant(v);$('mine').appendChild(b);});
+  $('mine').hidden=!$('mine').children.length;mineView();}
+let renaming=false;
+function askName(ren){renaming=ren;mineView('name');const i=$('mineName');i.value=ren?cur.name:('My '+cur.name.replace(/^(My|Your|The) /,'')).slice(0,40);i.focus();i.select();}
+$('mineSave').onclick=()=>askName(false);$('mineRename').onclick=()=>askName(true);$('mineCancel').onclick=()=>mineView();
+$('mineForm').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')mineView();});
+$('mineForm').addEventListener('submit',e=>{e.preventDefault();const name=$('mineName').value.trim();if(!name){$('mineName').focus();return;}
+  const l=mineList(),full='Could not save. This browser is blocking storage or it is full.';
+  if(renaming){const m=l.find(m=>m.id===cur.id);if(m)m.name=name;store.set('mrs-mine',l);if(!mineList().some(m=>m.id===cur.id&&m.name===name)){mineView('',full);return;}
+    setVariant(mine().find(v=>v.id===cur.id));return;}
+  const id='my-'+Date.now().toString(36);store.set('mrs-'+id,state);l.push({id,name,base:cur.base||cur.id});store.set('mrs-mine',l);
+  if(!store.get('mrs-'+id)||!mineList().some(m=>m.id===id)){store.del('mrs-'+id);mineView('',full);return;}
+  setVariant(mine().find(v=>v.id===id));mineView('',`Saved "${name}".`);});
+$('mineDel').onclick=()=>mineView('sure',`Delete "${cur.name}"? This can't be undone.`);$('mineNo').onclick=()=>mineView();
+$('mineYes').onclick=()=>{if(!cur.own)return;const {id,base}=cur;store.set('mrs-mine',mineList().filter(m=>m.id!==id));store.del('mrs-'+id);setVariant(V.find(v=>v.id===base));};
+
 /* ---------- UI ---------- */
 // small screens only: the panel shows one tab at a time and remembers where each was scrolled
 {const panel=$('panel'),at={};$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;const t=b.dataset.go;at[panel.dataset.tab]=panel.scrollTop;panel.dataset.tab=t;
   document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));panel.scrollTop=at[t]||0;});}
-function setVariant(v){cur=v;state=loadState(v);moodKey=state.mood||v.mood;
+function setVariant(v){cur=v;state=loadState(v);moodKey=state.mood||v.mood;renderMine();$('resetBtn').hidden=!!v.own;
   document.querySelectorAll('.var').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v.id));
-  $('detail').innerHTML=`<h2>${v.name}</h2><p>${v.blurb}</p><ul>${v.hi.map(h=>`<li><span>${h}</span></li>`).join('')}</ul>${v.note?`<div class="note">${v.note}</div>`:''}`;
+  $('detail').innerHTML=`<h2>${esc(v.name)}</h2><p>${v.blurb}</p><ul>${v.hi.map(h=>`<li><span>${h}</span></li>`).join('')}</ul>${v.note?`<div class="note">${v.note}</div>`:''}`;
   $('tag').textContent=v.name;build();if(WALK.on)enterWalk();else if(activeCam==='feature')goCam('feature');store.set('mrs-last',v.id);}
 V.forEach(v=>{const b=document.createElement('button');b.className='var';b.dataset.v=v.id;b.setAttribute('aria-pressed','false');
   b.innerHTML=`${v.rec?'<span class="rec">RECOMMENDED</span>':''}${v.isNew?'<span class="rec">NEW</span>':''}<span class="nm">${v.name}</span><span class="tg">${v.tag}</span><span class="sw">${v.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`;b.onclick=()=>setVariant(v);$('vars').appendChild(b);});
@@ -1036,7 +1064,7 @@ function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const t=now
       if(u.spin)u.spin.rotation.y+=dt*3.5;if(u.anim)u.anim(t,dt);if(u.twinkle&&m.acc>0.5)u.twinkle.emissiveIntensity=u.twinkle.userData.glow*m.acc*(0.9+0.1*Math.sin(t*2));});}
   if(m.party&&now-lyrT>200){drawLyrics(t);lyrT=now;}
   renderer.render(scene,camera);requestAnimationFrame(frame);}
-applyTheme();resize();renderCat();setVariant(V.find(v=>v.id===store.get('mrs-last'))||V[1]);goCam('overview',true);requestAnimationFrame(frame);
+applyTheme();resize();renderCat();setVariant([...V,...mine()].find(v=>v.id===store.get('mrs-last'))||V[1]);goCam('overview',true);requestAnimationFrame(frame);
 
 </script>
 

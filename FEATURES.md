@@ -30,8 +30,9 @@ From the check on 21 Dec 2026: live site in an emulated phone (375 × 812 portra
 | M5 | Studio | In landscape the 3D view is only about 220 px high, with the panel below it | Side-by-side layout for short, wide screens | S | 🚀 Live |
 | M6 | Studio, Planner | View buttons wrap onto 2 to 3 rows and cover the room | One row that scrolls sideways | S | 🚀 Live |
 | M7 | Studio | Mood and category buttons are 33 px high and paint swatches 28 px, which is small for a thumb | At least 44 px on touch screens | S | 🚀 Live |
+| M8 | Walk, Model | Once in the room on a phone there was no way out | An "All rooms" button that is always on screen | S | 🔨 Building |
 
-M1 to M7 went live on 21 Dec 2026 (commit `097a719`). Still to do: try them on a real phone, especially the Studio search with the keyboard open.
+M1 to M7 went live on 21 Dec 2026 (commit `097a719`). Tushar tried them on a phone the same day and they passed, apart from M8.
 
 ## 2. Feature ideas
 
@@ -41,7 +42,7 @@ M1 to M7 went live on 21 Dec 2026 (commit `097a719`). Still to do: try them on a
 |---|---|---|---|---|
 | F1 | **Undo / redo** | Delete is instant and can't be reversed; the only way back is resetting the whole design | M | 💡 Idea |
 | F2 | **Share link** | Designs live only in one browser. Put the layout in the URL so it opens on any phone, with no server | M | 💡 Idea |
-| F3 | **Save my own designs** | Edits overwrite one of the 17 variants. Add "Save as…" with a name, rename and delete | M | 💡 Idea |
+| F3 | **Save my own designs** | Edits overwrite one of the 17 variants. Add "Save as…" with a name, rename and delete | M | 🔨 Building |
 | F4 | **Shopping list and budget** | Turn "In this design" into a list with editable prices, a total, and copy/print | M | 💡 Idea |
 | F5 | **Measure and clearance** | Show the gap to walls and nearby pieces while dragging; flag walkways that are too narrow | M | 💡 Idea |
 | F6 | **Custom-size piece** | A plain box with your own width, depth and height, for furniture you are thinking of buying | S | 💡 Idea |
@@ -143,6 +144,13 @@ Written here once an item is approved. Template:
 - **Left out:** dragging a piece from the catalogue straight into the room; a panel you can resize by swiping.
 - **To check on a real phone:** that the on-screen keyboard leaves room for search results.
 
+### F3 Save my own designs
+- **Goal:** keep your own layouts next to the 17 built-in ones.
+- **How it works:** "Save as my own design" under "My designs" copies what is on screen under a name you choose, and switches to it. Later changes save as you make them. Own designs can be renamed, copied and deleted (with a confirmation).
+- **Changes:** `studio/index.html` only. New saved entry `mrs-mine`, a list of `{id, name, base}`; each layout is stored under `mrs-<id>` in the existing format, so older saved layouts are untouched.
+- **Done when:** a saved design survives a reload; renaming keeps the layout; deleting removes only that design; a blocked or full browser store gives a clear message.
+- **Left out:** moving designs between devices (F2 share links). Clearing browser data deletes them.
+
 ## 7. Decision log
 
 | Date | Item | Decision |
@@ -151,3 +159,5 @@ Written here once an item is approved. Template:
 | 21 Dec 2026 | M1–M7 | Approved. M2–M7 built as small fixes; M1 designed first because it changes the layout |
 | 21 Dec 2026 | M3 | Only string lights give way to furniture behind them. Compact ceiling pieces, such as the disco ball, still take the tap |
 | 21 Dec 2026 | M1 | Four-tab design approved and built |
+| 21 Dec 2026 | F3 | Approved ahead of F1 and F2, built without a separate design review |
+| 21 Dec 2026 | F3 | "Reset" is hidden for own designs, because it would wipe the layout back to the design it was copied from |

@@ -36,7 +36,7 @@ Run locally: `python3 -m http.server 8000`, then open http://localhost:8000. The
 - **Categories:** `CATS`, starting with 'Audio'. A search box `#catSearch` filters across all categories. New pieces show a NEW tag.
 - **Variants:** array `V` of `{id, name, isNew?, items: [[type, x, z, rotDeg, opts, y]]}`. There are 17: today, hangout, cafe, stage, royal, library, speakeasy, cinema, zen, arcade, studio, garden, sports, mehfil, creator, yoga, listening ("Vinyl Lounge", the newest).
 - `warnFor` flags pieces that block the door, the walls or the entrance. Ceiling items such as `edisonCluster` are excluded. Known real warning: in the "today" variant the recliner blocks the wooden door.
-- Layouts persist in localStorage (`mrs-<id>`, `mrs-last`).
+- Layouts persist in localStorage (`mrs-<id>`, `mrs-last`). The user's own designs are listed in `mrs-mine` as `{id, name, base}`, with ids starting `my-`.
 - **Added in Dec 2026 (45 pieces):**
   - Audio: turntable, vinylCrate, hifiRack, floorSpeakers, bookshelfSpeakers, subwoofer, soundbar, jukebox, gramophone, reelDeck, headphoneStand, djBooth, karaokeSpeaker.
   - Stage & music: grandPiano, synth, bassGuitar, cello, violinWall, pedalboard, musicStand.
