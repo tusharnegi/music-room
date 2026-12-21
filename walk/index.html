@@ -34,6 +34,9 @@ canvas{display:block}
 .chip{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;padding:5px 9px;border-radius:999px;background:var(--glass);border:1px solid var(--line);color:var(--muted)}
 .chip.on{color:var(--accent);border-color:rgba(240,179,90,.5)}
 button.chip{all:unset;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;padding:5px 9px;border-radius:999px;background:var(--glass);border:1px solid rgba(240,179,90,.5);color:var(--accent);cursor:pointer}
+.exit{position:fixed;left:max(14px,env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));color:var(--fg);text-decoration:none}
+.exit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.is-touch .exit{box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;padding-inline:14px;font-size:12px}
 /* start card */
 .start{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,rgba(15,13,11,.35),rgba(15,13,11,.92));padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
 .card{max-width:440px;display:flex;flex-direction:column;gap:14px}
@@ -67,12 +70,13 @@ button.chip{all:unset;font-family:var(--f-mono);font-size:11px;letter-spacing:.0
 .use{all:unset;position:fixed;right:max(22px,env(safe-area-inset-right,0px));bottom:calc(46px + env(safe-area-inset-bottom,0px));width:76px;height:76px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:600;display:grid;place-items:center;font-size:14px}
 .use[disabled]{opacity:.35}
 .use.jump{bottom:calc(136px + env(safe-area-inset-bottom,0px));width:60px;height:60px;right:max(30px,env(safe-area-inset-right,0px));background:var(--glass);color:var(--fg);border:1px solid var(--line);font-size:13px}
-@media (max-width:600px){.card h1{font-size:34px}}
+@media (max-width:600px){.card h1{font-size:34px}.is-touch .status{top:calc(68px + env(safe-area-inset-top,0px))}}
 </style>
 
 <div id="stage"></div>
 <div class="cross" id="cross" hidden></div>
 <div class="prompt" id="prompt" hidden><kbd id="pkey">E</kbd><span id="ptext"></span></div>
+<a class="chip exit" id="exit" href="../" hidden>&larr; All rooms</a>
 <div class="status" id="status" hidden><span class="chip" id="chLights">LIGHTS ON</span><span class="chip" id="chMovie">PROJECTOR OFF</span><button class="chip on" id="chView">3RD PERSON</button></div>
 <div class="help" id="help" hidden><b>WASD</b> walk · <b>Shift</b> run · <b>Mouse</b> look<br><b>E</b> use / sit / stand · <b>Space</b> jump · <b>V</b> view<br><b>Scroll</b> zoom · <b>Esc</b> free the mouse</div>
 <div class="touch" id="touchUI" hidden><div class="joy" id="joy"><i id="knob"></i></div><button class="use" id="useBtn" disabled>Use</button><button class="use jump" id="jumpBtn">Jump</button></div>
@@ -298,7 +302,7 @@ $('useBtn').addEventListener('click',()=>{audio();use();});
 $('jumpBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();jump();});
 
 $('chView').addEventListener('click',e=>{e.stopPropagation();setView(!VIEW.third);});
-$('go').addEventListener('click',()=>{audio();setView(true);$('start').hidden=true;['cross','status'].forEach(i=>$(i).hidden=false);
+$('go').addEventListener('click',()=>{audio();setView(true);$('start').hidden=true;['cross','status','exit'].forEach(i=>$(i).hidden=false);
   if(isTouch)$('touchUI').hidden=false;else{$('help').hidden=false;try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(e){}}});
 
 /* ---------- third-person hero (an original character, built from simple shapes) ---------- */
