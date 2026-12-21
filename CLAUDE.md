@@ -20,7 +20,8 @@ Run locally: `python3 -m http.server 8000`, then open http://localhost:8000. The
 ## Deployment (live since 21 Dec 2026)
 - Repo: `https://github.com/tusharnegi/music-room.git` (public), branch `main`.
 - Live site: https://tusharnegi.github.io/music-room/. GitHub Pages deploys from `main`, folder `/` (root), so every push to `main` updates it.
-- Checked at launch on desktop: the hub and all four apps load, including the GLBs and textures. Mobile not checked yet.
+- Checked at launch on desktop: the hub and all four apps load, including the GLBs and textures. Also checked at emulated phone size: pages load, with layout issues listed in `FEATURES.md`. Not tried on a real phone.
+- Upcoming work: `FEATURES.md` holds ideas, statuses and designs. Build only what Tushar has approved there.
 
 ## Room coordinate frame (metres)
 - x: entrance wall `X0=-2.40` → screen wall `X1=4.07`. The screen is on x=4.07, centred at z≈1.1.

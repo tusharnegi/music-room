@@ -80,6 +80,11 @@ canvas{display:block}
   .selbar .btn{padding:6px 9px}
   .selbar #selDim,.ringhint{display:none}
 }
+@media (pointer:coarse) and (max-width:960px){
+  .cams{left:max(12px,env(safe-area-inset-left,0px));max-width:none;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .cams::-webkit-scrollbar{display:none}
+  .cam{flex:none;white-space:nowrap}
+}
 </style>
 
 <div class="app">

@@ -83,6 +83,12 @@ canvas{display:block}
 .joy{position:absolute;left:max(20px,env(safe-area-inset-left,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,240,220,.25);touch-action:none}
 .joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(241,233,221,.3);border:1px solid rgba(241,233,221,.5)}
 .hint{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));font-size:12px;color:#d9d0c3;background:rgba(25,22,19,.72);border:1px solid rgba(255,240,220,.18);padding:6px 10px;border-radius:8px}
+@media (pointer:coarse){
+  .btn,.cam{box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .paint{width:42px;height:42px}
+  #catSearch{min-height:44px;font-size:16px}
+  .joy{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
 @media (max-width:860px){
   .app{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto}
   html,body{height:auto}
@@ -90,7 +96,25 @@ canvas{display:block}
   aside{grid-row:2;border-right:0;border-top:1px solid var(--line);padding-right:max(16px,env(safe-area-inset-right,0px));padding-left:max(16px,env(safe-area-inset-left,0px))}
   .hint:not(#walkHint),.tag{display:none}
   #walkTxt{display:none}
-  .selbar{flex-wrap:nowrap;overflow-x:auto;gap:5px;bottom:10px}.selbar .dm{display:none}
+  .selbar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px 5px;width:auto;max-width:none;left:12px;right:12px;margin:0;bottom:10px;padding:8px}
+  .selbar .dm{display:none}
+  .selbar .nm{grid-column:1/4;padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .selbar .wr{grid-column:4/7;text-align:right;padding-right:4px}
+  .selbar .btn{padding-inline:2px;text-align:center}
+  #walkHint{left:12px;right:12px;gap:6px;padding:6px}
+  #walkHint .btn{flex:1 1 auto;padding-inline:6px;text-align:center}
+}
+@media (pointer:coarse) and (max-width:960px){
+  .cams{left:max(12px,env(safe-area-inset-left,0px));max-width:none;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .cams::-webkit-scrollbar{display:none}
+  .cam{flex:none;white-space:nowrap}
+}
+/* phones held sideways: panel beside the room instead of below it */
+@media (orientation:landscape) and (min-width:560px) and (max-height:500px){
+  html,body{height:100%}
+  .app{height:100%;grid-template-columns:minmax(250px,36%) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  main{grid-row:auto;height:auto}
+  aside{grid-row:auto;border-top:0;border-right:1px solid var(--line)}
 }
 </style>
 
@@ -528,7 +552,7 @@ const DRONE=new THREE.Group();DRONE.visible=false;scene.add(DRONE);
  DRONE.traverse(o=>{if(o.isMesh&&!o.material.transparent)o.castShadow=true;});}
 function airOK(x,z,m=0.16){return (x>X0+m&&x<X1-m&&z>ZL+m&&z<ZR-m)||(x>X0+m&&x<XS-m&&z>ZE+m&&z<ZL+m+0.3);}
 function setWalkView(third){WALK.third=third;$('walkView').textContent=third?'Drone camera':'Follow view';camera.fov=third?62:(isTouch?80:74);camera.updateProjectionMatrix();}
-function enterWalk(){deselect();Object.assign(WALK,{on:true,x:-1.2,y:1.35,z:0,yaw:-Math.PI/2,pitch:-0.1,vx:0,vy:0,vz:0,up:0});controls.enabled=false;tween=null;activeCam='walk';document.querySelectorAll('.cam').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cam==='walk'));
+function enterWalk(){deselect();Object.assign(WALK,{on:true,x:-1.2,y:1.35,z:0,yaw:-Math.PI/2,pitch:-0.1,vx:0,vy:0,vz:0,up:0});controls.enabled=false;tween=null;activeCam='walk';markCam('walk');
   setWalkView(WALK.third);$('hint').hidden=true;$('walkHint').hidden=false;if(isTouch)$('joy').hidden=false;}
 function exitWalk(){if(!WALK.on)return;WALK.on=false;WALK.keys={};WALK.up=0;DRONE.visible=false;DRONE.userData.shadow.visible=false;controls.enabled=true;camera.rotation.order='XYZ';$('walkHint').hidden=true;$('joy').hidden=true;$('hint').hidden=false;if(document.pointerLockElement)document.exitPointerLock();}
 const camT=new THREE.Vector3(),camW=new THREE.Vector3();
@@ -939,7 +963,8 @@ $('doneBtn').onclick=guard(deselect);
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let drag=null,down=null;
 function setPtr(e){const r=renderer.domElement.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,camera);}
 function floorAt(y){return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-y),new THREE.Vector3());}
-function pick(){const hits=ray.intersectObjects(movables,true);let best=null;for(const h of hits){let o=h.object;if(o.isSprite||o.isPoints)continue;while(o&&!o.userData.item)o=o.parent;if(!o)continue;if(!best)best=o;if(!o.userData.item.flat){best=o;break;}}return best;}
+// a tap goes to solid furniture first, then to string lights (they hang in front of everything), then to flat pieces such as rugs
+function pick(){const hits=ray.intersectObjects(movables,true);let best=null,rank=9;for(const h of hits){let o=h.object;if(o.isSprite||o.isPoints)continue;while(o&&!o.userData.item)o=o.parent;if(!o)continue;const u=o.userData.item,r=u.flat?2:u.t==='stringLights'?1:0;if(r<rank){best=o;rank=r;}if(!r)break;}return best;}
 host.addEventListener('pointerdown',e=>{if(WALK.on){walkPointerDown(e);return;}setPtr(e);down={x:e.clientX,y:e.clientY};host.focus({preventScroll:true});
   if(sel){const rk=sel.getObjectByName('ring');if(rk&&ray.intersectObjects(rk.children,true).length){const p=floorAt(0);if(p){drag={g:sel,rotate:true,a0:Math.atan2(p.x-sel.position.x,p.z-sel.position.z),r0:sel.rotation.y};controls.enabled=false;host.setPointerCapture(e.pointerId);return;}}}
   const g=pick();if(g){const p=floorAt(0);if(!p)return;select(g);drag={g,off:g.position.clone().sub(p),moved:false};controls.enabled=false;host.setPointerCapture(e.pointerId);}},true);
@@ -974,7 +999,8 @@ $('resetBtn').onclick=()=>{store.del('mrs-'+cur.id);setVariant(cur);};
 /* ---------- cameras ---------- */
 const CAMS={overview:()=>({pos:[-4.0,6.6,6.4],look:[0.9,0.1,0.1],fov:50}),entry:()=>({pos:[-2.25,1.6,0.0],look:[X1,1.1,1.05],fov:72}),top:()=>({pos:[0.83,11,0.53],look:[0.83,0,0.52],fov:50}),feature:()=>({pos:cur.feature.pos,look:cur.feature.look,fov:62})};
 let activeCam='overview',tween=null;
-function goCam(n,instant){activeCam=n;document.querySelectorAll('.cam').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cam===n));const c=CAMS[n](),to={p:new THREE.Vector3(...c.pos),t:new THREE.Vector3(...c.look)};
+function markCam(n){document.querySelectorAll('.cam').forEach(b=>{const on=b.dataset.cam===n;b.setAttribute('aria-pressed',on);if(on)$('cams').scrollLeft=b.offsetLeft-40;});}
+function goCam(n,instant){activeCam=n;markCam(n);const c=CAMS[n](),to={p:new THREE.Vector3(...c.pos),t:new THREE.Vector3(...c.look)};
   if(instant||reduce){camera.position.copy(to.p);controls.target.copy(to.t);camera.fov=c.fov;camera.updateProjectionMatrix();tween=null;return;}tween={from:{p:camera.position.clone(),t:controls.target.clone(),f:camera.fov},to,fov:c.fov,t0:performance.now()};}
 $('cams').addEventListener('click',e=>{const b=e.target.closest('.cam');if(!b)return;if(b.dataset.cam==='walk'){if(!WALK.on)enterWalk();}else{exitWalk();goCam(b.dataset.cam);}});
 
