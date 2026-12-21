@@ -69,6 +69,10 @@ h1{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1.05;
 .list{font-size:12.5px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;color:var(--muted)}
 .list b{color:var(--fg);font-weight:500;font-family:var(--f-mono);font-size:11.5px;text-align:right}
 main{position:relative;min-width:0;min-height:0;background:var(--scene)}
+.tabs{display:none}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:grid;place-items:center;font-size:13.5px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent}
+.tab[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 #view{position:absolute;inset:0;touch-action:none;outline:none}
 canvas{display:block}
 .cams{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:75%}
@@ -90,9 +94,8 @@ canvas{display:block}
   .joy{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:860px){
-  .app{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto}
-  html,body{height:auto}
-  main{grid-row:1;height:62vh}
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,55fr) minmax(0,45fr)}
+  main{grid-row:1}
   aside{grid-row:2;border-right:0;border-top:1px solid var(--line);padding-right:max(16px,env(safe-area-inset-right,0px));padding-left:max(16px,env(safe-area-inset-left,0px))}
   .hint:not(#walkHint),.tag{display:none}
   #walkTxt{display:none}
@@ -109,28 +112,37 @@ canvas{display:block}
   .cams::-webkit-scrollbar{display:none}
   .cam{flex:none;white-space:nowrap}
 }
+/* small screens: the room stays put and the panel shows one tab at a time */
+@media (max-width:860px),(orientation:landscape) and (min-width:560px) and (max-height:500px){
+  html{height:100dvh;overflow:hidden}
+  aside{padding-top:0;overscroll-behavior:contain}
+  aside>[data-tab="add"]>.sub{display:none}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:sticky;top:0;z-index:2;flex:none;margin-inline:-16px;background:var(--panel);border-bottom:1px solid var(--line)}
+  aside[data-tab="designs"]>[data-tab]:not([data-tab="designs"]),aside[data-tab="look"]>[data-tab]:not([data-tab="look"]),
+  aside[data-tab="add"]>[data-tab]:not([data-tab="add"]),aside[data-tab="room"]>[data-tab]:not([data-tab="room"]){display:none}
+}
 /* phones held sideways: panel beside the room instead of below it */
 @media (orientation:landscape) and (min-width:560px) and (max-height:500px){
-  html,body{height:100%}
-  .app{height:100%;grid-template-columns:minmax(250px,36%) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
-  main{grid-row:auto;height:auto}
+  .app{grid-template-columns:minmax(250px,36%) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  main{grid-row:auto}
   aside{grid-row:auto;border-top:0;border-right:1px solid var(--line)}
 }
 </style>
 
 <div class="app">
-  <aside>
-    <div>
+  <aside id="panel" data-tab="designs">
+    <nav class="tabs" id="tabs" aria-label="Panel"><button class="tab" data-go="designs" aria-pressed="true">Designs</button><button class="tab" data-go="look" aria-pressed="false">Look</button><button class="tab" data-go="add" aria-pressed="false">Add</button><button class="tab" data-go="room" aria-pressed="false">Room</button></nav>
+    <div data-tab="designs">
       <a class="home-link" href="../">&larr; All rooms</a><h1>Music Room Studio</h1>
       <p class="sub">Design variants for your music room, built to the scan's measurements. Pick one, then add, move and remove pieces.</p>
       <div class="dims" style="margin-top:8px"><span>Main <b>6.47 × 3.36 m</b></span><span>Alcove <b>3.30 × 1.11 m</b></span><span>Ceiling <b>3.0 m</b></span></div>
     </div>
-    <section><div class="label">Design variants</div><div class="vars" id="vars"></div></section>
-    <section class="detail" id="detail"></section>
-    <section><div class="label">Mood lighting</div><div class="seg" id="moods"></div></section>
-    <section><div class="label">Walls</div><div class="paints" id="paints"></div><div class="seg" id="accents" style="margin-top:8px"></div></section>
-    <section><div class="label">Add to the room</div><p class="sub" style="margin:-4px 0 8px">Pieces land in the middle of your view. A red outline means a piece blocks a door or crosses a wall. The dashed arcs assume the wooden door opens into the room.</p><input id="catSearch" type="search" placeholder="Search 100+ pieces: turntable, piano, lamp…" aria-label="Search the catalogue"><div class="cats" id="cats"></div><div class="items" id="items"></div></section>
-    <section><div class="label">In this design</div><div class="list" id="list"></div><div class="seg" style="margin-top:10px"><button class="btn" id="resetBtn">Reset this variant</button></div></section>
+    <section data-tab="designs"><div class="label">Design variants</div><div class="vars" id="vars"></div></section>
+    <section data-tab="designs" class="detail" id="detail"></section>
+    <section data-tab="look"><div class="label">Mood lighting</div><div class="seg" id="moods"></div></section>
+    <section data-tab="look"><div class="label">Walls</div><div class="paints" id="paints"></div><div class="seg" id="accents" style="margin-top:8px"></div></section>
+    <section data-tab="add"><div class="label">Add to the room</div><p class="sub" style="margin:-4px 0 8px">Pieces land in the middle of your view. A red outline means a piece blocks a door or crosses a wall. The dashed arcs assume the wooden door opens into the room.</p><input id="catSearch" type="search" placeholder="Search 100+ pieces: turntable, piano, lamp…" aria-label="Search the catalogue"><div class="cats" id="cats"></div><div class="items" id="items"></div></section>
+    <section data-tab="room"><div class="label">In this design</div><div class="list" id="list"></div><div class="seg" style="margin-top:10px"><button class="btn" id="resetBtn">Reset this variant</button></div></section>
   </aside>
   <main>
     <div id="view" tabindex="0" aria-label="3D room"></div>
@@ -976,6 +988,9 @@ addEventListener('keydown',e=>{if(!sel||e.target.closest('input,textarea'))retur
   else if(k.startsWith('Arrow')){const v={ArrowLeft:[-0.05,0],ArrowRight:[0.05,0],ArrowUp:[0,-0.05],ArrowDown:[0,0.05]}[k];sel.position.x+=v[0];sel.position.z+=v[1];updWarn();save();e.preventDefault();}});
 
 /* ---------- UI ---------- */
+// small screens only: the panel shows one tab at a time and remembers where each was scrolled
+{const panel=$('panel'),at={};$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;const t=b.dataset.go;at[panel.dataset.tab]=panel.scrollTop;panel.dataset.tab=t;
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));panel.scrollTop=at[t]||0;});}
 function setVariant(v){cur=v;state=loadState(v);moodKey=state.mood||v.mood;
   document.querySelectorAll('.var').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v.id));
   $('detail').innerHTML=`<h2>${v.name}</h2><p>${v.blurb}</p><ul>${v.hi.map(h=>`<li><span>${h}</span></li>`).join('')}</ul>${v.note?`<div class="note">${v.note}</div>`:''}`;

@@ -23,7 +23,7 @@ From the check on 21 Dec 2026: live site in an emulated phone (375 × 812 portra
 
 | ID | App | Problem | Proposed fix | Size | Status |
 |---|---|---|---|---|---|
-| M1 | Studio | The catalogue is about 2,500 px down the page. Tapping a piece adds it to a 3D view that has scrolled out of sight, so nothing seems to happen | Keep the 3D view pinned at the top and put Designs / Mood / Walls / Catalogue in tabs below it | M | 📐 Design ready |
+| M1 | Studio | The catalogue is about 2,500 px down the page. Tapping a piece adds it to a 3D view that has scrolled out of sight, so nothing seems to happen | Keep the 3D view pinned at the top and put Designs / Mood / Walls / Catalogue in tabs below it | M | 🔨 Building |
 | M2 | Studio | With a piece selected, "Done" sits off the right edge (starts at 393 px on a 375 px screen) | Icon buttons, or two rows, so every action fits | S | 🔨 Building |
 | M3 | Studio | A tap on the sofa selected the string lights hanging in front of it | Prefer floor pieces over ceiling pieces when both are under the finger | S | 🔨 Building |
 | M4 | Walk, Model | In portrait, the Jump button covers the "3rd person" button | Move the status row to the top on phones | S | 🔨 Building |
@@ -31,7 +31,7 @@ From the check on 21 Dec 2026: live site in an emulated phone (375 × 812 portra
 | M6 | Studio, Planner | View buttons wrap onto 2 to 3 rows and cover the room | One row that scrolls sideways | S | 🔨 Building |
 | M7 | Studio | Mood and category buttons are 33 px high and paint swatches 28 px, which is small for a thumb | At least 44 px on touch screens | S | 🔨 Building |
 
-M2 to M7 are built and pass locally at phone size and on desktop. They become 🚀 Live once pushed and checked on the live site.
+M1 to M7 are built and pass locally at phone size and on desktop. They become 🚀 Live once pushed and checked on the live site.
 
 ## 2. Feature ideas
 
@@ -139,6 +139,7 @@ Written here once an item is approved. Template:
 - **Sideways phones:** the panel stays beside the room, with the same tabs.
 - **Desktop:** unchanged, one long panel and no tabs.
 - **Done when:** adding a piece from "Add" shows it selected in the room without scrolling; each tab keeps its scroll position; desktop looks the same as before.
+- **Changed while building:** the intro text in "Add" is hidden on small screens, so pieces show without scrolling. Narrow desktop windows (860 px or less) get the tabs too.
 - **Left out:** dragging a piece from the catalogue straight into the room; a panel you can resize by swiping.
 - **To check on a real phone:** that the on-screen keyboard leaves room for search results.
 
@@ -149,3 +150,4 @@ Written here once an item is approved. Template:
 | 21 Dec 2026 | – | File created; mobile check recorded in section 1 |
 | 21 Dec 2026 | M1–M7 | Approved. M2–M7 built as small fixes; M1 designed first because it changes the layout |
 | 21 Dec 2026 | M3 | Only string lights give way to furniture behind them. Compact ceiling pieces, such as the disco ball, still take the tap |
+| 21 Dec 2026 | M1 | Four-tab design approved and built |
