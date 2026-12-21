@@ -17,10 +17,10 @@ three.js **r128** from CDNs: `cdnjs.cloudflare.com/ajax/libs/three.js/r128/three
 
 Run locally: `python3 -m http.server 8000`, then open http://localhost:8000. The GLBs are loaded with fetch, so `file://` won't work.
 
-## Immediate task (not done yet)
-1. This folder is **not a git repo yet**. Run `git init -b main`, commit everything, add the remote `https://github.com/tusharnegi/music-room.git` (exists, public, empty), and push.
-2. Turn on GitHub Pages: deploy from branch `main`, folder `/` (root). Use `gh api` or repo Settings → Pages.
-3. Check that https://tusharnegi.github.io/music-room/ and all four app pages load, including the GLBs and textures.
+## Deployment (live since 21 Dec 2026)
+- Repo: `https://github.com/tusharnegi/music-room.git` (public), branch `main`.
+- Live site: https://tusharnegi.github.io/music-room/. GitHub Pages deploys from `main`, folder `/` (root), so every push to `main` updates it.
+- Checked at launch on desktop: the hub and all four apps load, including the GLBs and textures. Mobile not checked yet.
 
 ## Room coordinate frame (metres)
 - x: entrance wall `X0=-2.40` → screen wall `X1=4.07`. The screen is on x=4.07, centred at z≈1.1.
